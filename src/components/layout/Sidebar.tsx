@@ -186,9 +186,9 @@ export const Sidebar: React.FC = () => {
       {/* User Profile & Actions Footer */}
       <div className="p-3 border-t border-[#E5EAF1] bg-[#F4F7FB]/50">
         <div className="p-2.5 rounded-xl bg-white border border-[#E5EAF1] shadow-xs">
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 min-w-0">
             {/* Avatar */}
-            <div className="relative">
+            <div className="relative shrink-0">
               <img
                 src={activeAvatar}
                 alt={activeName}
@@ -198,12 +198,12 @@ export const Sidebar: React.FC = () => {
             </div>
 
             {/* Name & UPI ID */}
-            <div className="flex-1 min-w-0">
+            <div className="flex-1 min-w-0 overflow-hidden">
               <p className="text-xs font-semibold text-[#172B4D] truncate">{activeName}</p>
               <button
                 type="button"
                 onClick={handleCopyUpi}
-                className="flex items-center gap-1 text-[11px] text-[#64748B] hover:text-[#1685D4] transition-colors mt-0.5"
+                className="flex items-center gap-1 w-full max-w-full min-w-0 text-[11px] text-[#64748B] hover:text-[#1685D4] transition-colors mt-0.5"
                 title="Click to copy UPI ID"
               >
                 <span className="truncate font-mono">{activeUpi}</span>
@@ -216,7 +216,7 @@ export const Sidebar: React.FC = () => {
             </div>
 
             {/* Profile Settings & Sign Out */}
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 shrink-0">
               <button
                 type="button"
                 onClick={() => setShowOnboarding(true)}
