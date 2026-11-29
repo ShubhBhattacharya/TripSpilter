@@ -33,6 +33,20 @@ import {
 type AccountCategory = 'personal' | 'business';
 type PersonalMethod = 'mobile' | 'email';
 
+const AUTH_URL_ERROR_MESSAGES: Record<string, string> = {
+  'supabase-unconfigured':
+    'Live authentication is not configured on this server (missing Supabase URL or Anon Key). Public travel discovery remains open.',
+  'auth-code-error': 'Authentication code expired or invalid. Please sign in again.',
+  'pkce-verifier-missing':
+    'This verification link expired or was opened in a different browser. Please sign in or request a new link in this browser.',
+  'otp-verification-error':
+    'Verification link expired or invalid. Please request a new verification link or sign in again.',
+  'auth-access-denied': 'Sign-in was cancelled or denied. Please try again.',
+  'invalid-auth-request': 'Invalid authentication session. Please try again.',
+};
+
+const GENERIC_AUTH_URL_ERROR = 'Authentication could not be completed. Please try again.';
+
 export interface AuthExperienceProps {
   defaultIntent?: 'login' | 'signup';
   defaultMethod?: PersonalMethod;
@@ -81,20 +95,7 @@ export const AuthExperience: React.FC<AuthExperienceProps> = ({
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(() => {
     if (!urlError) return null;
-    if (urlError === 'supabase-unconfigured') {
-      return 'Live authentication is not configured on this server (missing Supabase URL or Anon Key). Public travel discovery remains open.';
-    }
-    if (urlError === 'auth-code-error') {
-      return 'Authentication code expired or invalid. Please sign in again.';
-    }
-    if (urlError === 'invalid-auth-request') {
-      return 'Invalid authentication session. Please try again.';
-    }
-    try {
-      return decodeURIComponent(urlError);
-    } catch {
-      return urlError;
-    }
+    return AUTH_URL_ERROR_MESSAGES[urlError] || GENERIC_AUTH_URL_ERROR;
   });
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(() => {
